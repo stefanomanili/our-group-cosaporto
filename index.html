@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosaporto × OUR Group — Una proposta</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:       #0F0F0D;
+    --ink-soft:  #3A3A36;
+    --dust:      #F6F3EE;
+    --gold:      #B8985A;
+    --gold-pale: #E8DCCA;
+    --white:     #FDFCFA;
+    --rule:      rgba(184,152,90,0.25);
+    --navy:      #1e2a5e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10vw;
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .slide--dark { background: var(--ink); color: var(--white); }
+  .slide--navy { background: var(--navy); color: var(--white); }
+  .slide--dust { background: var(--dust); }
+
+  .eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -.01em;
+    max-width: 820px;
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 50px);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+
+  h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 10px;
+  }
+
+  p.lead {
+    font-size: 16px;
+    font-weight: 300;
+    max-width: 620px;
+    color: var(--ink-soft);
+    margin-top: 20px;
+    line-height: 1.8;
+  }
+
+  .slide--dark p.lead,
+  .slide--navy p.lead { color: rgba(253,252,250,0.7); }
+
+  .gold-rule { width: 48px; height: 1px; background: var(--gold); margin: 28px 0; }
+
+  /* COVER */
+  #cover { background: var(--ink); color: var(--white); justify-content: space-between; padding-top: 60px; padding-bottom: 60px; }
+
+  .cover-header { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; }
+
+  .logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: .06em;
+    color: var(--gold);
+  }
+
+  .cover-for {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: rgba(253,252,250,0.4);
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  .cover-body { margin-top: auto; margin-bottom: auto; padding: 60px 0; }
+  .cover-footnote { font-size: 11px; color: rgba(253,252,250,0.3); letter-spacing: .06em; margin-top: auto; }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    margin-top: 36px;
+  }
+
+  .card { background: var(--dust); padding: 30px 26px; border: 1px solid var(--rule); }
+  .slide--dark .card, .slide--navy .card { background: rgba(255,255,255,0.05); border-color: rgba(184,152,90,0.2); }
+
+  .card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+
+  .slide--dark .card-label,
+  .slide--navy .card-label { color: rgba(253,252,250,0.5); }
+
+  .card-desc { font-size: 13px; font-weight: 300; line-height: 1.7; color: var(--ink-soft); }
+  .slide--dark .card-desc,
+  .slide--navy .card-desc { color: rgba(253,252,250,0.65); }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 36px; }
+
+  @media (max-width: 700px) {
+    .two-col { grid-template-columns: 1fr; gap: 32px; }
+    .slide { padding: 56px 6vw; }
+  }
+
+  /* LIST */
+  .clean-list { list-style: none; margin-top: 8px; }
+  .clean-list li {
+    display: flex; gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px; font-weight: 300; line-height: 1.6; color: var(--ink-soft);
+  }
+  .slide--dark .clean-list li,
+  .slide--navy .clean-list li { border-color: rgba(184,152,90,0.15); color: rgba(253,252,250,0.7); }
+  .clean-list li::before { content: '—'; color: var(--gold); flex-shrink: 0; margin-top: 1px; }
+
+  /* PULL QUOTE */
+  .pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.8vw, 34px);
+    font-weight: 300; font-style: italic;
+    line-height: 1.45; color: var(--ink);
+    max-width: 680px;
+    border-left: 2px solid var(--gold);
+    padding-left: 32px;
+    margin: 36px 0;
+  }
+  .slide--dark .pull-quote,
+  .slide--navy .pull-quote { color: var(--white); }
+
+  /* SLIDE NUM */
+  .slide-num {
+    position: absolute; bottom: 28px; right: 10vw;
+    font-size: 10px; letter-spacing: .12em; color: var(--gold); opacity: 0.5;
+  }
+
+  /* STAT ROW */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    border: 1px solid var(--rule);
+    margin-top: 36px;
+  }
+
+  .stat-cell {
+    padding: 28px 24px;
+    border-right: 1px solid var(--rule);
+    text-align: center;
+  }
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-cell .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 44px; font-weight: 300;
+    color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-cell .lbl {
+    font-size: 10px; font-weight: 500;
+    letter-spacing: .13em; text-transform: uppercase;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .slide--dark .stat-cell { border-color: rgba(184,152,90,0.2); }
+  .slide--dark .stat-cell .lbl { color: rgba(253,252,250,0.5); }
+  .slide--dark .stat-row { border-color: rgba(184,152,90,0.2); }
+
+  /* TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; margin-top: 32px; font-size: 13px; }
+  .compare-table th {
+    font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); padding: 10px 16px; text-align: left; border-bottom: 1px solid var(--gold);
+  }
+  .compare-table td {
+    padding: 13px 16px; border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft); font-weight: 300; vertical-align: top; line-height: 1.6;
+  }
+  .highlight-row td { color: var(--ink); font-weight: 400; background: rgba(184,152,90,0.07); }
+  .highlight-row td:first-child { border-left: 2px solid var(--gold); }
+
+  /* CTA BOX */
+  .cta-box { margin-top: 40px; padding: 38px; border: 1px solid var(--gold); max-width: 620px; background: rgba(184,152,90,0.05); }
+  .cta-box p { font-size: 14px; font-weight: 300; line-height: 1.8; color: var(--ink-soft); margin-top: 10px; }
+
+  /* BRAND TAGS */
+  .brand-cluster { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+  .brand-tag {
+    padding: 7px 18px; border: 1px solid var(--rule);
+    font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); font-weight: 400;
+  }
+
+  /* PILLS */
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .pill { padding: 5px 14px; background: var(--gold-pale); color: var(--ink); font-size: 11px; font-weight: 500; letter-spacing: .05em; border-radius: 2px; }
+
+  /* VERTICAL CITIES */
+  .city-strip {
+    display: flex; gap: 0; margin-top: 28px; border: 1px solid var(--rule);
+  }
+  .city-item {
+    flex: 1; padding: 18px 16px; text-align: center;
+    border-right: 1px solid var(--rule);
+    font-size: 12px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-soft); font-weight: 400;
+  }
+  .city-item:last-child { border-right: none; }
+  .city-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin: 0 auto 10px; }
+
+  /* REVENUE BARS (simplified) */
+  .bar-chart { margin-top: 36px; }
+  .bar-row { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+  .bar-label { font-size: 12px; color: var(--ink-soft); width: 60px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; height: 28px; background: rgba(184,152,90,0.1); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--navy); border-radius: 2px; display: flex; align-items: center; padding-left: 10px; }
+  .bar-fill span { font-size: 11px; color: white; font-weight: 500; white-space: nowrap; }
+  .bar-fill.positive { background: #1a6b4a; }
+  .bar-fill.negative { background: #7b1b2e; }
+
+  @media print {
+    .slide { min-height: auto; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 — COVER -->
+<section class="slide" id="cover">
+  <div class="cover-header">
+    <div class="logo-text">Cosaporto</div>
+    <div class="cover-for">
+      Riservato a<br>
+      <strong style="color:rgba(253,252,250,0.75);letter-spacing:.02em">Angelo Facchinetti<br>OUR Group</strong>
+    </div>
+  </div>
+
+  <div class="cover-body">
+    <div class="eyebrow">Una proposta di partnership strategica</div>
+    <h1>Il partner digitale<br>del lifestyle<br><em style="color:var(--gold)">high end.</em></h1>
+    <p class="lead" style="color:rgba(253,252,250,0.85)">
+      Cosaporto è la piattaforma B2B leader in Italia per catering, gifting ed eventi corporate di eccellenza. Siamo qui per esplorare come diventare la spina dorsale digitale del vostro ecosistema food &amp; hospitality.
+    </p>
+  </div>
+
+  <div class="cover-footnote">Giugno 2026 · Riservato e Confidenziale</div>
+  <div class="slide-num">01 / 09</div>
+</section>
+
+
+<!-- SLIDE 2 — COSAPORTO IN NUMERI -->
+<section class="slide slide--dust">
+  <div class="eyebrow">Chi siamo — i fatti</div>
+  <h2>9 anni di operatività. Un track record concreto.</h2>
+
+  <div class="stat-row">
+    <div class="stat-cell">
+      <div class="num">2.300</div>
+      <div class="lbl">Clienti B2B<br>attivi</div>
+    </div>
+    <div class="stat-cell">
+      <div class="num">3.000+</div>
+      <div class="lbl">Catering<br>gestiti</div>
+    </div>
+    <div class="stat-cell">
+      <div class="num">150+</div>
+      <div class="lbl">Fornitori catering<br>selezionati</div>
+    </div>
+    <div class="stat-cell">
+      <div class="num">150k</div>
+      <div class="lbl">Clienti B2C<br>raggiunti</div>
+    </div>
+    <div class="stat-cell">
+      <div class="num">Tech</div>
+      <div class="lbl">Piattaforma<br>proprietaria</div>
+    </div>
+    <div class="stat-cell">
+      <div class="num">SB</div>
+      <div class="lbl">Società Benefit<br>dal 2023</div>
+    </div>
+  </div>
+
+  <div class="city-strip" style="margin-top:24px">
+    <div class="city-item"><div class="city-dot"></div>Milano</div>
+    <div class="city-item"><div class="city-dot"></div>Roma</div>
+    <div class="city-item"><div class="city-dot"></div>Torino</div>
+    <div class="city-item"><div class="city-dot"></div>Bologna</div>
+    <div class="city-item"><div class="city-dot"></div>Firenze</div>
+  </div>
+
+  <p class="lead">
+    Tre verticali integrati — <strong style="color:var(--ink);font-weight:500">Catering aziendale</strong>, <strong style="color:var(--ink);font-weight:500">Gifting B2B</strong>, <strong style="color:var(--ink);font-weight:500">Corporate Events</strong> — su un'unica piattaforma proprietaria.
+  </p>
+  <div class="slide-num">02 / 09</div>
+</section>
+
+
+<!-- SLIDE 3 — IL PROBLEMA CHE RISOLVIAMO -->
+<section class="slide slide--dark">
+  <div class="eyebrow">Il problema di mercato</div>
+  <h2 style="color:var(--white)">Un mercato da €4 miliardi, ancora frammentato e analogico.</h2>
+
+  <div class="two-col">
+    <div>
+      <ul class="clean-list">
+        <li>Le aziende italiane non hanno un canale affidabile per approvvigionarsi di food premium</li>
+        <li>Il gifting B2B di fascia alta manca di un operatore strutturato con qualità garantita</li>
+        <li>Gli eventi corporate vengono gestiti con fornitori diversi, senza un'unica regia</li>
+        <li>La trasformazione digitale del comparto food B2B è appena iniziata in Italia</li>
+      </ul>
+    </div>
+    <div>
+      <div style="padding:28px;border:1px solid rgba(184,152,90,0.25);background:rgba(255,255,255,0.03)">
+        <div class="eyebrow" style="margin-bottom:12px">La nostra risposta</div>
+        <p style="font-size:14px;font-weight:300;line-height:1.8;color:rgba(253,252,250,0.7)">
+          Una piattaforma verticale che aggrega i migliori fornitori italiani, standardizza la qualità e la logistica, e offre alle aziende un unico interlocutore per tutto il food B2B — dal caffè in ufficio al gala dinner, dal box natalizio all'evento da 500 persone.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 09</div>
+</section>
+
+
+<!-- SLIDE 4 — LA VISIONE CONDIVISA -->
+<section class="slide">
+  <div class="eyebrow">La proposta</div>
+  <h2>Cosaporto diventa la digital company del vostro ecosistema food.</h2>
+
+  <div class="pull-quote">
+    "OUR Group porta brand equity e filiere di eccellenza. Cosaporto porta la piattaforma, i clienti corporate e la capacità di scalare digitalmente in tutta Italia."
+  </div>
+
+  <div class="two-col" style="margin-top:20px">
+    <div>
+      <p style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">OUR Group porta</p>
+      <ul class="clean-list">
+        <li>Brand equity Langosteria, Da Vittorio, The Attico — riconosciuti a livello internazionale</li>
+        <li>Filiere produttive e fornitori di eccellenza già validati</li>
+        <li>Network di UHNWI, aziende e istituzioni di fascia alta</li>
+        <li>Posizionamento nel lusso esperienziale, unico in Italia</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">Cosaporto porta</p>
+      <ul class="clean-list">
+        <li>Piattaforma digitale e operations B2B già operativi su 5 città</li>
+        <li>3.000+ clienti corporate fidelizzati e qualificati</li>
+        <li>Account management, logistica e quality control end-to-end</li>
+        <li>Modello scalabile verso altri mercati europei</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-num">04 / 09</div>
+</section>
+
+
+<!-- SLIDE 5 — TRE AREE DI COLLABORAZIONE -->
+<section class="slide slide--dust">
+  <div class="eyebrow">Aree di collaborazione</div>
+  <h2>Tre ambiti di valore immediato e misurabile.</h2>
+
+  <div class="card-grid">
+    <div class="card" style="background:var(--white)">
+      <div class="card-label" style="margin-bottom:14px">① Prodotti Branded</div>
+      <h3 style="font-size:19px;margin-bottom:10px">Catering &amp; Gifting<br>firmato Langosteria<br>e Da Vittorio</h3>
+      <div class="card-desc">
+        Box premium, executive lunch e catering per eventi corporate progettati con i vostri chef, distribuiti da Cosaporto su scala nazionale alle aziende clienti.
+      </div>
+      <div class="pill-row">
+        <span class="pill">Revenue sharing</span>
+        <span class="pill">Co-branding</span>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--white)">
+      <div class="card-label" style="margin-bottom:14px">② Canale Digitale B2B</div>
+      <h3 style="font-size:19px;margin-bottom:10px">La piattaforma digitale esclusiva per il corporate dei vostri brand</h3>
+      <div class="card-desc">
+        Cosaporto diventa il canale B2B ufficiale per prenotazioni, eventi e prodotti OUR Group verso il mondo aziendale. White label o co-branded su misura.
+      </div>
+      <div class="pill-row">
+        <span class="pill">Licensing</span>
+        <span class="pill">White label</span>
+      </div>
+    </div>
+
+    <div class="card" style="background:var(--white)">
+      <div class="card-label" style="margin-bottom:14px">③ Investimento Equity</div>
+      <h3 style="font-size:19px;margin-bottom:10px">OUR Group azionista di Cosaporto</h3>
+      <div class="card-desc">
+        Una quota strategica di minoranza che allinea gli incentivi e permette a OUR Group di partecipare alla crescita della prima digital company del food premium italiano.
+      </div>
+      <div class="pill-row">
+        <span class="pill">Equity</span>
+        <span class="pill">Board observer</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">05 / 09</div>
+</section>
+
+
+<!-- SLIDE 6 — BUSINESS MODEL -->
+<section class="slide slide--navy">
+  <div class="eyebrow">Come guadagniamo</div>
+  <h2 style="color:var(--white)">Un modello a ricavi multipli, tutti ricorrenti.</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-label">Commissioni</div>
+      <div class="card-desc" style="margin-top:10px">Fee su ogni ordine gestito — catering, gifting, eventi. Il core del modello, scalabile con il volume.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Subscription</div>
+      <div class="card-desc" style="margin-top:10px">Abbonamenti aziendali per servizi continuativi: catering ricorrente, account dedicato, priorità operativa.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Licensing</div>
+      <div class="card-desc" style="margin-top:10px">Licenza della piattaforma per partner o operatori che vogliono digitalizzare la propria offerta B2B.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Branded Products</div>
+      <div class="card-desc" style="margin-top:10px">Margine diretto su prodotti curati e cofirmati con partner di eccellenza — come potrebbe essere OUR Group.</div>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:28px">
+    La combinazione di transazionale + ricorrente + branded crea un modello di revenue resiliente e ad alto margine al crescere dei volumi.
+  </p>
+  <div class="slide-num">06 / 09</div>
+</section>
+
+
+<!-- SLIDE 7 — BENCHMARK -->
+<section class="slide">
+  <div class="eyebrow">Contesto internazionale</div>
+  <h2>Il mercato globale ha già validato la tesi. In Italia, la finestra è aperta.</h2>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Operatore</th>
+        <th>Mercato</th>
+        <th>Posizionamento</th>
+        <th>Valutazione</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>ezCater</strong></td>
+        <td>USA</td>
+        <td>Marketplace B2B generalista, scala nazionale</td>
+        <td>~$1,6 mld</td>
+      </tr>
+      <tr>
+        <td><strong>Feedr</strong></td>
+        <td>UK / EU</td>
+        <td>Food benefits aziendali, subscription model</td>
+        <td>€60–80 mln</td>
+      </tr>
+      <tr class="highlight-row">
+        <td><strong>Cosaporto</strong></td>
+        <td><strong>Italia</strong></td>
+        <td><strong>Food B2B premium · catering + gifting + events · unico operatore verticale</strong></td>
+        <td><strong>Opportunità da costruire insieme</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="lead" style="margin-top:24px">
+    Nessun operatore ha ancora conquistato il segmento <em>premium</em> del B2B food italiano. Chi entra ora costruisce il vantaggio competitivo dei prossimi dieci anni.
+  </p>
+  <div class="slide-num">07 / 09</div>
+</section>
+
+
+<!-- SLIDE 8 — PERCHÉ ORA -->
+<section class="slide slide--dark">
+  <div class="eyebrow">Il momento</div>
+  <h2 style="color:var(--white)">Perché questa conversazione ha senso oggi.</h2>
+
+  <div class="two-col">
+    <div>
+      <ul class="clean-list">
+        <li>Il mercato B2B food premium è in forte accelerazione: le aziende hanno riscoperto il valore dell'esperienza enogastronomica nei contesti di lavoro</li>
+        <li>La digitalizzazione del comparto è appena iniziata in Italia — chi entra ora definisce gli standard del settore</li>
+        <li>OUR Group ha la brand authority per posizionarsi nel food corporate di lusso; manca un partner operativo e digitale per farlo a scala</li>
+      </ul>
+    </div>
+    <div>
+      <ul class="clean-list">
+        <li>Cosaporto ha costruito in 9 anni operations, tecnologia e clientela B2B qualificata: è il momento di scalare con il partner di brand giusto</li>
+        <li>Gli investitori cercano vertical marketplace con forte identità e barriere d'ingresso — la combinazione Cosaporto + OUR Group è una storia unica e difendibile</li>
+        <li>Prima di espandersi in Europa, consolidare la leadership italiana è il passo strategico corretto</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="brand-cluster">
+    <div class="brand-tag">Langosteria</div>
+    <div class="brand-tag">Da Vittorio</div>
+    <div class="brand-tag">The Attico</div>
+    <div class="brand-tag" style="border-color:var(--gold);color:var(--white)">× Cosaporto</div>
+  </div>
+  <div class="slide-num">08 / 09</div>
+</section>
+
+
+<!-- SLIDE 9 — NEXT STEPS -->
+<section class="slide">
+  <div class="eyebrow">Prossimi passi</div>
+  <h2>Una conversazione, non una firma.</h2>
+
+  <p class="lead">
+    Questo documento è un punto di partenza. Vogliamo ascoltare la vostra visione e capire dove la collaborazione può generare il massimo valore per entrambi gli ecosistemi.
+  </p>
+
+  <div class="cta-box">
+    <div class="eyebrow" style="margin-bottom:6px">Proponiamo</div>
+    <h3 style="font-size:22px;color:var(--ink)">Un incontro esplorativo</h3>
+    <p>
+      Un'ora di conversazione tra i team per mappare le aree di interesse, condividere numeri e immaginare la struttura ideale della partnership — senza impegni, con la massima riservatezza.
+    </p>
+  </div>
+
+  <div style="margin-top:40px;padding-top:32px;border-top:1px solid var(--rule);display:flex;gap:48px;flex-wrap:wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">CEO</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--ink)">Stefano Manili</div>
+      <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;font-weight:300">CEO &amp; Co-founder · Cosaporto</div>
+    </div>
+    <div>
+      <div class="eyebrow" style="margin-bottom:8px">CCO</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--ink)">Marco Arese</div>
+      <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;font-weight:300">CCO &amp; Co-founder · Cosaporto</div>
+    </div>
+  </div>
+
+  <div class="slide-num">09 / 09</div>
+</section>
+
+</body>
+</html>
